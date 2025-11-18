@@ -29,6 +29,7 @@ pub struct EmoryPageElements {
     pub duo_waiting: &'static str,
     pub duo_trust_browser: &'static str,
     pub duo_time_out_try_again: &'static str,
+    pub duo_verification_code: &'static str,
 }
 
 impl Default for EmoryPageElements {
@@ -58,7 +59,8 @@ impl Default for EmoryPageElements {
             registration_fail: "/cs/saprod/cache/PS_CS_STATUS_ERROR_ICN_1.gif",
             duo_waiting: "div#auth-view-wrapper:not(.auth-error)",
             duo_trust_browser: r#"button[id="trust-browser-button"]"#,
-            duo_time_out_try_again: r#"button.try-again-button"#
+            duo_time_out_try_again: r#"button.try-again-button"#,
+            duo_verification_code: "div.verification-code",
         }
     }
 }

@@ -376,7 +376,23 @@ async fn duo_transition(
 ) -> Result<DuoTransition, CdpError> {
     let start = Instant::now();
     let wait_time = Duration::new(wait_time, 0);
+    let mut code_announced = false;
     loop {
+        if !code_announced {
+            match page.find_element(elements.duo_verification_code).await {
+                Ok(element) => {
+                    if let Some(code_text) = element.inner_text().await? {
+                        let code = code_text.trim();
+                        if !code.is_empty() {
+                            println!("Duo verification code: {}", code);
+                            println!("Enter this code in Duo Mobile to approve the login.");
+                            code_announced = true;
+                        }
+                    }
+                }
+                Err(_) => {}
+            }
+        }
         match page.find_element(elements.duo_trust_browser).await {
             Ok(element) => {
                 element.click().await?;
